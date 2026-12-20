@@ -23,6 +23,26 @@ Facts here were re-verified on 20 December 2026 against primary sources (library
 
 The selection principle comes from Emil Kowalski's `pick-ui-library` skill: **match the task, not the library the user happened to name**, and **check what is already installed first**. "I need a dropdown" is a primitives task whatever library was mentioned.
 
+## Project mode (decide first)
+
+Before choosing libraries or writing JSX, work out which mode applies.
+
+**Existing project** (a `package.json`, `components/`, `globals.css` or a Tailwind config is present):
+
+1. Read the existing tokens (CSS variables, Tailwind theme, `next/font` setup) and the components already in use.
+2. Look at 2-3 representative screens and note the biggest inconsistencies.
+3. Keep what works. Existing tokens, brand colors, fonts and component APIs win over anything in this skill.
+4. Change only the problem areas, then check that neighbouring screens still look consistent.
+
+**New project** (nothing exists yet):
+
+1. Infer the product, audience and density (see `references/visual-taste.md`, "Design profile").
+2. Write the token sheet and layout spec *before* any JSX.
+3. Pick libraries, install, then build components.
+4. Inspect and refine.
+
+Infer the mode from the repo. Do not ask the user unless the repo is genuinely ambiguous.
+
 ## The default stack (new React + Tailwind project)
 
 | Need | Pick | Notes |
@@ -91,9 +111,39 @@ Never hand-roll a toast, modal, dropdown, select, tooltip, drawer, command menu 
 - **Animation package naming.** Magic UI, Aceternity, Rare UI and ShitUI all use Motion (`motion/react`); older snippets and docs sometimes import `framer-motion`. Keep one animation package in the project and fix the import rather than installing both.
 - **Two libraries named Rare.** `ShitUI` (shitui.in) is the November 2026 rebrand of the old `RareUI` (rareui.in). `Rare UI` (rareui.com) is an unrelated registry. Both are free to use under MIT + Commons Clause + Attribution; the old `npx rareui@latest` CLI is stale. Install: `pnpm dlx shadcn@latest add swamimalode07/rare-ui/<name>` (Rare UI) or `pnpm dlx shadcn@latest add @shitui/<name>` / `https://shitui.in/r/<name>.json` (ShitUI). Credit ShitUI with a shitui.in link in README/docs/credits, and Rare UI with a visible rareui.com link in the shipped product. Neither ships hero or pricing sections. Confirm which one the user means.
 
+## Visual direction
+
+Full guidance: `references/visual-taste.md`. The enforceable core:
+
+- Write a short token sheet first: 4-6 named colors mapped to CSS variables, 1-2 typefaces with roles, one alignment rule, one detail that comes from the product's domain.
+- Ask: "Would I produce this exact choice for any other brief?" If yes, revise it or have a reason to keep it.
+- Treat common AI-generated patterns (default Inter plus indigo, white cards on a sidebar, accent-colored headline words, ALL-CAPS eyebrows above every heading) as defaults to question, not as banned. Keep them only when they serve the product's identity, hierarchy or usability.
+- Use one button pair, one card style, and consistent radii and borders across the app.
+
+## Interaction states
+
+A component is not done until its states exist. Minimum set:
+
+| Component | States |
+| --- | --- |
+| Button | default, hover, active, focus-visible, disabled, loading |
+| Input | empty, focused, filled, invalid, disabled |
+| Data table / list | loading, empty, populated, error |
+| Dialog / drawer | open, closing, validation error |
+| Navigation | active, inactive, expanded, collapsed |
+| Form | submitting, success, failure |
+
+## Verify before finishing
+
+- **Browser available:** inspect rendered screenshots at 1440px, 768px and 390px and fix what fails.
+- **No browser:** review the responsive code paths, and say plainly in the final message that visual verification was not performed.
+- Checklist: no unintended horizontal scroll, visible focus, sufficient contrast, all visible controls work, consistent type scale and container edges, `prefers-reduced-motion` respected, dark mode consistent where the project supports it.
+
 ## Edge cases
 
 Read `references/decision-matrix.md` for the full task-to-library map and the edge-case rules (existing Radix projects, no Tailwind, React Aria for heavy i18n, large command lists, SSR and CSP, non-React and React Native, the two libraries named Rare, licensing and attribution, real-time charts, virtualization and drag and drop).
+
+Read `references/visual-taste.md` before planning a new interface or redesigning screens: design profile, token sheet, layout spec, and the "defaults to question" table.
 
 Read `references/library-profiles.md` when you need a library's install command, strengths, limits or licence caveats before recommending it (pricing, component counts and npm versions dated 20 December 2026).
 

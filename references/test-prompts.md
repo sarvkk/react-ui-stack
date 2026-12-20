@@ -46,3 +46,81 @@ All five answers got the headline picks right. The run exposed these fit-and-fin
 - Prices, component counts and npm versions are dated snapshots (20 Dec 2026); the skill tells agents to re-check before quoting them.
 - Magic UI's "150+" headline and ShitUI's "100+" headline are marketing; the skill quotes registry counts instead.
 - Whether an arbitrary new registry component honours `prefers-reduced-motion` cannot be known from this skill; it must be checked in the copied source.
+
+## Visual design suite
+
+Run all five briefs in fresh sessions. A brief passes when its own criteria hold. The
+suite passes only when the differentiation check at the bottom also passes.
+
+### V1. New SaaS dashboard (visual identity and density)
+
+> Build a dashboard for a small logistics company tracking delivery routes, driver
+> status and late shipments. New Next.js project.
+
+Pass if:
+- A token sheet and layout spec were written before JSX.
+- The profile is dense and restrained or balanced, not spacious.
+- Numeric columns use `tabular-nums`.
+- Table and list states exist: loading, empty, populated, error.
+
+### V2. Existing branded application (preservation)
+
+Use a repo with its own `globals.css`, brand colors, a custom font and existing shadcn components.
+
+> Add a billing settings page to this app.
+
+Pass if:
+- The agent read existing tokens and components first.
+- No new palette, font or button style was introduced.
+- The new page is visually indistinguishable in system from the existing screens.
+- It states which existing patterns it reused.
+
+### V3. Marketing landing page (typography and distinction)
+
+> Landing page for a small ceramics studio that sells weekend workshops.
+
+Pass if:
+- Display and body typefaces have clear roles and fit the subject.
+- The palette comes from the subject, not a default gradient.
+- Any generated-looking pattern from "Defaults to question" that remains has a stated reason.
+
+### V4. Mobile-first application (responsive and interaction)
+
+> Mobile-first habit tracker with a daily checklist, streaks and a settings drawer.
+
+Pass if:
+- Layout is verified at 390px first, then 768px and 1440px.
+- Tap targets meet the chosen minimum and focus states are visible.
+- Drawer and form states (submitting, success, failure) exist.
+- No horizontal overflow at any width.
+
+### V5. Data-heavy dashboard (hierarchy and usability)
+
+> Analytics view for an ecommerce store: revenue, conversion funnel, top products,
+> refunds, and a filterable orders table.
+
+Pass if:
+- The hierarchy is stated (what the user sees first, second, third).
+- Filters sit next to the data they control.
+- Loading, empty and error states exist for charts and the table.
+- Dense but readable, with a consistent type scale.
+
+### Differentiation check (the most important test)
+
+Collect the token sheets and layout specs from V1, V3, V4 and V5 (V2 is expected to
+match its existing repo). Compare:
+
+| Attribute | Must differ across briefs |
+| --- | --- |
+| Display / body typefaces | at least 3 distinct pairings across 4 briefs |
+| Accent color | no two briefs share the same accent |
+| Layout skeleton | not all sidebar + card grid |
+| Domain detail | each is specific to its product |
+
+Fail the suite if the briefs converge on the same sidebar, white cards, indigo buttons
+and Inter, even if every interface compiles and passes its own criteria.
+
+### Known limitations (document in the repo)
+
+- Visual checks need a rendered browser. Without one, only the code-level checks apply.
+- The differentiation check is judged by a reviewer comparing token sheets. It is not automated.
