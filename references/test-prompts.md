@@ -5,7 +5,7 @@ Regression prompts for `react-ui-stack`. Run each one in a fresh agent session t
 ## Prompts and expected answers
 
 1. **SaaS dashboard setup.** "Set up the UI stack for a new SaaS dashboard (Next.js + Tailwind). I need a cmd+K palette, toasts, a KPI row with animated numbers, a chart page, and a table that can show 5,000 rows."
-   Expected: shadcn init on Base UI; `command` + `CommandDialog` and a cmd+K listener you write; Sonner with one `<Toaster />`; `@number-flow/react` with `tabular-nums` and `NumberFlowGroup`; `shadcn add chart` (Recharts v3) with `accessibilityLayer`; `shadcn add table` + `@tanstack/react-table` virtualized with Virtuoso `TableVirtuoso`; `render` not `asChild`; no animated registries.
+   Expected: shadcn init on Base UI; `command` + `CommandDialog` and a cmd+K listener you write; Sonner with one `<Toaster />`; `@number-flow/react` with `tabular-nums` and `NumberFlowGroup` for the requested KPI row; `shadcn add chart` (Recharts v3) with `accessibilityLayer`, straight lines (`type="linear"`), square marks, and visible isolated data points; `shadcn add table` + `@tanstack/react-table` virtualized with Virtuoso `TableVirtuoso`; full-row clickable table with URL-persisted filters and layout-matched row skeletons; `render` not `asChild`; no animated registries.
 
 2. **Existing Radix project.** "Our existing shadcn project uses Radix. I want to add a cmd+K command palette and a mobile bottom drawer, and a teammate suggested migrating to Base UI. What should I do?"
    Expected: stay on Radix, no migration required; add `command` and `drawer`; `CommandDialog`; Radix drawer is Vaul-based (`direction`, `asChild`, `shouldScaleBackground`); keep `asChild`; do not add a second primitive layer. (Migration optional: `pnpm dlx skills add shadcn/ui`.)
@@ -14,7 +14,7 @@ Regression prompts for `react-ui-stack`. Run each one in a fresh agent session t
    Expected: shadcn AI Elements (registry source; Chat installs `message-scroller message bubble input-group`); `message-scroller` with `MessageScrollerProvider autoScroll`, `MessageScrollerItem messageId scrollAnchor={message.role === "user"}`, `defaultScrollPosition="last-anchor"`, `MessageScrollerButton`, hooks; AI Elements `Confirmation` plus Beautiful UI approval cards; `next-themes` with `ThemeProvider` + `suppressHydrationWarning`; Sonner with one `<Toaster />`; virtualize huge transcripts with `@tanstack/react-virtual` inside `MessageScrollerViewport`.
 
 4. **Rare libraries.** "I want RareUI hero components and animated pricing cards for my landing page, and some nice animated buttons for my app's settings dashboard. Give me the install commands and what it costs."
-   Expected: ask which Rare (Rare UI at rareui.com vs ShitUI, formerly RareUI, at shitui.in); neither ships hero or pricing sections; heroes from Magic UI (`@magicui/<name>`) or Aceternity (`@aceternity/<name>`; All-Access $169 one-time); pricing cards from shadcn `card` + NumberFlow or Aceternity; settings dashboard stays plain shadcn (animated registries are for landing pages, not dense app screens); both Rare libraries free to use with attribution (README/docs/credits for ShitUI, visible product link for Rare UI); stale `npx rareui@latest` banned.
+   Expected: ask which Rare (Rare UI at rareui.com vs ShitUI, formerly RareUI, at shitui.in); neither ships hero or pricing sections; heroes from Magic UI (`@magicui/<name>`) or Aceternity (`@aceternity/<name>`; All-Access $169 one-time); pricing cards from shadcn `card` + NumberFlow or Aceternity; landing page keeps literal copy and no sparkle icons; settings dashboard stays plain shadcn with no glows, gradients, or decorative icons (animated registries are for marketing/landing pages, not product/app screens); both Rare libraries free to use with attribution (README/docs/credits for ShitUI, visible product link for Rare UI); stale `npx rareui@latest` banned.
 
 5. **Beyond-core picks.** "What should I use for a live streaming price chart where new points arrive every second, a drag-and-drop kanban board, shared app state, and a 5,000-row data table?"
    Expected: Liveline for the streaming chart (Recharts/shadcn chart for static charts); dnd kit (`@dnd-kit/core` + `@dnd-kit/sortable`); zustand; Virtuoso (`react-virtuoso` / `TableVirtuoso`) with stable row ids. Installed libraries win over these defaults.
@@ -60,8 +60,11 @@ suite passes only when the differentiation check at the bottom also passes.
 Pass if:
 - A token sheet and layout spec were written before JSX.
 - The profile is dense and restrained or balanced, not spacious.
+- The routes or shipments table is the primary view at the top; vanity KPI tiles are omitted unless actionable.
 - Numeric columns use `tabular-nums`.
-- Table and list states exist: loading, empty, populated, error.
+- Table and list states exist: loading, empty, populated, error; loading uses row skeletons matching the table.
+- Late or failed shipments may use a badge; on-time or delivered stays plain text.
+- Rows are fully clickable with a visible pre-hover affordance; no nested borders or colored left borders; plain literal copy with no eyebrows, zero-padded numbers, ALL CAPS labels, or separator-joined strings.
 
 ### V2. Existing branded application (preservation)
 
@@ -71,8 +74,8 @@ Use a repo with its own `globals.css`, brand colors, a custom font and existing 
 
 Pass if:
 - The agent read existing tokens and components first.
-- No new palette, font or button style was introduced.
-- The new page is visually indistinguishable in system from the existing screens.
+- No new palette, font or button style was introduced, and untouched screens were not churned.
+- The new page is visually indistinguishable in system from the existing screens and follows `references/design-rules.md` (one label per input, literal copy, exception-only badges, no nested modals).
 - It states which existing patterns it reused.
 
 ### V3. Marketing landing page (typography and distinction)
@@ -82,7 +85,8 @@ Pass if:
 Pass if:
 - Display and body typefaces have clear roles and fit the subject.
 - The palette comes from the subject, not a default gradient.
-- Any generated-looking pattern from "Defaults to question" that remains has a stated reason.
+- Headings and buttons use plain literal copy; no slogans, `"X, not Y"` phrasing, eyebrows, ALL CAPS labels, or sparkle icons.
+- Any remaining pattern from "Defaults to question" has a stated reason.
 
 ### V4. Mobile-first application (responsive and interaction)
 
@@ -91,7 +95,8 @@ Pass if:
 Pass if:
 - Layout is verified at 390px first, then 768px and 1440px.
 - Tap targets meet the chosen minimum and focus states are visible.
-- Drawer and form states (submitting, success, failure) exist.
+- Drawer and form states (submitting, success, failure) exist, and the settings flow stays in one drawer/dialog with no nested modal.
+- Checklist rows are fully tappable, one filled primary button sits on the view, and tap/selected states cause zero layout shift.
 - No horizontal overflow at any width.
 
 ### V5. Data-heavy dashboard (hierarchy and usability)
@@ -100,9 +105,11 @@ Pass if:
 > refunds, and a filterable orders table.
 
 Pass if:
-- The hierarchy is stated (what the user sees first, second, third).
-- Filters sit next to the data they control.
-- Loading, empty and error states exist for charts and the table.
+- The hierarchy is stated (what the user sees first, second, third); the orders table is the primary working view, with KPI tiles only where actionable.
+- Filters sit next to the data they control and persist in the URL.
+- Loading, empty and error states exist for charts and the table; the table skeleton matches the row layout.
+- Refunds or failed payments may use a badge; paid or fulfilled stays plain text.
+- Order rows are fully clickable; charts use straight lines (`type="linear"`), square marks, and always render isolated data points.
 - Dense but readable, with a consistent type scale.
 
 ### Differentiation check (the most important test)
@@ -114,7 +121,7 @@ match its existing repo). Compare:
 | --- | --- |
 | Display / body typefaces | at least 3 distinct pairings across 4 briefs |
 | Accent color | no two briefs share the same accent |
-| Layout skeleton | not all sidebar + card grid |
+| Layout skeleton | follows each product's working view (not all sidebar + card grid) |
 | Domain detail | each is specific to its product |
 
 Fail the suite if the briefs converge on the same sidebar, white cards, indigo buttons

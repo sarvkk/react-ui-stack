@@ -35,7 +35,7 @@ https://ui.shadcn.com
 
 **Beyond basics.** AI Elements: agentic UI patterns added as registry source through the shadcn CLI, with no separate npm package (Chat, Message, Prompt Input, Reasoning, Chain of Thought, Tool, Plan, Task, Queue, Confirmation, Checkpoint, Context, Sources, Inline Citation, File Tree, Subagent, Suggestion, Model Selector, Code Block, Terminal, Stack Trace, Test Results). Each page shows its install command; the Chat page installs `message-scroller message bubble input-group`. `@shadcn/react` (0.3.1, 31 Aug 2026; headless `message-scroller` and `questionnaire`), `@shadcn/helpers` (0.3.0, 16 Oct 2026; AI SDK and TanStack AI exports; `pnpm add @shadcn/helpers`), `chart` built on Recharts v3, a data-table guide (`table` + TanStack Table v9; `data-table` is not a registry item), form guides for React Hook Form, TanStack Form and Formisch, an MCP server for registries, `llms.txt`.
 
-**Watch out.** You own the code, so upstream fixes do not arrive by themselves. Two registries can overwrite each other's `button`; read diffs before accepting an overwrite.
+**Watch out.** You own the code, so upstream fixes do not arrive by themselves. Two registries can overwrite each other's `button`; read diffs before accepting an overwrite. Apply `references/design-rules.md` when wiring `badge`, `skeleton`, `dialog`, `table`, or `chart`.
 
 ---
 
@@ -218,7 +218,7 @@ Adjacent picks folded in from `pick-ui-library` (MIT, commit 82d613b, 17 Dec 202
 | Library | npm (version, date) | Use for | Watch out |
 |---|---|---|---|
 | Liveline | `liveline` (0.0.7, 12 Mar 2026) | Real-time / streaming charts where points arrive live and scroll with time: line, candlestick, multi-series | Young package (0.0.x), peer React >=18. Static or interactive dashboards stay on Recharts |
-| Recharts | `recharts` (3.11.3, 29 Nov 2026) | General charts, interactive dashboards | Install via `pnpm dlx shadcn@latest add chart` (shadcn wrapper) or `pnpm add recharts`; add `accessibilityLayer` and a height on `ChartContainer` |
+| Recharts | `recharts` (3.11.3, 29 Nov 2026) | General charts, interactive dashboards | Install via `pnpm dlx shadcn@latest add chart` (shadcn wrapper) or `pnpm add recharts`; add `accessibilityLayer`, a height on `ChartContainer`, straight lines (`type="linear"`), square marks, and visible isolated data points |
 | TanStack Table | `@tanstack/react-table` (9.3.1, 12 Oct 2026) | Data table logic on top of shadcn `table` | v9 is feature-based: declare features with `tableFeatures(...)`; `shadcn add data-table` is not a registry item |
 | Virtuoso | `react-virtuoso` (4.18.27, 17 Dec 2026) | Long lists, large tables (`TableVirtuoso`), feeds (1,000+ rows) | `pnpm add react-virtuoso`; keep row keys stable and memoize rows for live data |
 | TanStack Virtual | `@tanstack/react-virtual` (3.15.4, 18 Dec 2026) | Virtualizing long chat transcripts inside `message-scroller` (`useVirtualizer`) | Use `MessageScrollerViewport` as the scroll element, per the shadcn message-scroller docs |

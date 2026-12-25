@@ -33,10 +33,10 @@ Status: re-verified 20 December 2026 against primary sources (library docs, repo
 | Side panel | shadcn `sheet` | |
 | Animated numbers | NumberFlow | Plain text for sci notation, RTL, non-Latin digits |
 | OTP input | shadcn `input-otp` | |
-| Empty states, skeletons, spinners, kbd, badges | shadcn | |
+| Empty states, skeletons, spinners, kbd, badges | shadcn | Skeletons match the final layout (row skeletons for lists); badges mark exceptions only (default states stay plain text) |
 | Chat / agent interface | shadcn AI Elements, `message-scroller` | Beautiful UI for extra patterns |
 | Landing page sections | Magic UI, Aceternity blocks | 21st.dev heroes; Rare UI and ShitUI components (neither ships hero or pricing sections) |
-| Animated backgrounds, shaders | Aceternity, 21st.dev shaders, Magic UI, ShitUI liquid wave, Rare UI fluid orb | Lazy-load, respect reduced motion |
+| Animated backgrounds, shaders | Aceternity, 21st.dev shaders, Magic UI, ShitUI liquid wave, Rare UI fluid orb | Marketing/landing pages only — skip in product/app UI; lazy-load, respect reduced motion |
 | Micro-interactions | Aceternity interactions, Rare UI, ShitUI | |
 | Theme / re-skin | `pnpm dlx shadcn@latest create`, 21st.dev themes | |
 | Component not found anywhere | 21st.dev search, then hand-roll | Say which you did |
@@ -65,6 +65,8 @@ cmdk limits: no built-in virtualization, fine to roughly 2,000-3,000 items. Past
 - **Sheet**: side panel for detail or settings on desktop.
 
 For a modal that must work well on both, use the responsive pattern from the shadcn drawer docs: render a Dialog on desktop and a Drawer on mobile.
+
+Never nest modals. If a flow inside a dialog needs selection or confirmation, use an inline picker, popover, or multi-step transition inside the same modal.
 
 Which drawer `shadcn add drawer` installs depends on the project's base (checked 20 Dec 2026):
 - **Base UI project** (the default): Base UI Drawer. No Vaul. API uses `swipeDirection`, `snapPoints`, `render`; add `body { position: relative; }` on iOS Safari.
@@ -110,7 +112,7 @@ Do not hand-roll a `useStickToBottom` hook, `ResizeObserver` or `scrollTop` math
 
 ## 6. Marketing and visual effects
 
-**Rule of thumb** (this skill's synthesis, not a rule the libraries state). Rationale: WCAG 2.3.3 Animation from Interactions requires non-essential interaction-triggered motion to be disableable; web.dev measures responsiveness with INP and a ~16.7 ms frame budget at 60 Hz; shader and WebGL components add main-thread and GPU cost. So: use animated registries on pages people look at — landing pages, hero sections and showcase pages. Keep dense app screens (settings, tables, forms, dashboards) on plain shadcn. If an effect ships anywhere, lazy-load it and honour `prefers-reduced-motion`.
+**Rule of thumb** (this skill's synthesis, not a rule the libraries state). Rationale: WCAG 2.3.3 Animation from Interactions requires non-essential interaction-triggered motion to be disableable; web.dev measures responsiveness with INP and a ~16.7 ms frame budget at 60 Hz; shader and WebGL components add main-thread and GPU cost. So: use animated registries only on pages people look at — landing pages, hero sections, and showcase pages when the visual profile calls for them, while keeping plain literal copy and never using sparkle icons (`IconSparkles`). Keep product and app screens (settings, tables, forms, dashboards) on plain shadcn with no glows, gradients, pulsing dots, or decorative icons (see `references/design-rules.md` §2). If an effect ships anywhere, lazy-load it and honour `prefers-reduced-motion`.
 
 | Source | Best for | Caveats (checked 20 Dec 2026) |
 |---|---|---|
@@ -164,6 +166,7 @@ Neither Rare UI nor ShitUI ships hero sections or pricing tables. For heroes use
 - Rendering a 1,000+ row list directly instead of using Virtuoso.
 - Installing with `npx rareui@latest` (the stale pre-rebrand CLI) or mixing up shitui.in and rareui.com.
 - Copying a ShitUI or Rare UI component without adding the required attribution.
+- Nested dialogs, a generic 2×2 skeleton in front of a list, a repeated "View" button instead of clickable rows, status badges on default states, sparkle icons, or decorative glows/gradients in product/app UI (see `references/design-rules.md`).
 
 ## 9. Beyond the core stack (charts, lists, drag and drop, state, styling, extras)
 
@@ -171,10 +174,10 @@ These picks come from Emil Kowalski's `pick-ui-library` skill (MIT, upstream com
 
 | Task | Pick | Note |
 |---|---|---|
-| General charts (static or interactive dashboards) | shadcn `chart`, built on Recharts v3 | `pnpm dlx shadcn@latest add chart`; add `accessibilityLayer` for keyboard and screen-reader support and a height on `ChartContainer` |
+| General charts (static or interactive dashboards) | shadcn `chart`, built on Recharts v3 | `pnpm dlx shadcn@latest add chart`; add `accessibilityLayer` for keyboard and screen-reader support and a height on `ChartContainer`. Use straight lines (`type="linear"`), square marks, and always render isolated data points (`references/design-rules.md` §5) |
 | Real-time / streaming charts where points arrive live and the chart scrolls with time | Liveline (`liveline`) | Young package (`0.0.x`). Recharts stays the pick for static charts. If Recharts is already installed, keep it and add Liveline only for the streaming view rather than swapping chart libraries |
 | Data tables | shadcn `table` + TanStack Table (`@tanstack/react-table` v9) | `shadcn add table` + `pnpm add @tanstack/react-table`; the `data-table` docs page is a guide |
-| Virtualization: long lists, large tables, feeds (1,000+ rows) | Virtuoso (`react-virtuoso`) | Reach for it before pagination hacks. For tables use `TableVirtuoso`; keep row identity stable (id keys) and memoize row content for live data. Inside `message-scroller` transcripts use `@tanstack/react-virtual` as its docs show (see §5) |
+| Virtualization: long lists, large tables, feeds (1,000+ rows) | Virtuoso (`react-virtuoso`) | Reach for it before pagination hacks on full data tables and feeds (use "Show more" only for summary/preview lists; see `references/design-rules.md` §4). For tables use `TableVirtuoso`; keep row identity stable (id keys) and memoize row content for live data. Inside `message-scroller` transcripts use `@tanstack/react-virtual` as its docs show (see §5) |
 | Drag and drop | dnd kit: `@dnd-kit/core` + `@dnd-kit/sortable` | Sortable lists and kanban boards need `@dnd-kit/sortable` too |
 | Shared state management | zustand (`zustand`) | When a `useState`-per-component web of props appears |
 | Conditional `className` strings | clsx | Ad-hoc class conditions |
