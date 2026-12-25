@@ -35,7 +35,7 @@ https://ui.shadcn.com
 
 **Beyond basics.** AI Elements: agentic UI patterns added as registry source through the shadcn CLI, with no separate npm package (Chat, Message, Prompt Input, Reasoning, Chain of Thought, Tool, Plan, Task, Queue, Confirmation, Checkpoint, Context, Sources, Inline Citation, File Tree, Subagent, Suggestion, Model Selector, Code Block, Terminal, Stack Trace, Test Results). Each page shows its install command; the Chat page installs `message-scroller message bubble input-group`. `@shadcn/react` (0.3.1, 31 Aug 2026; headless `message-scroller` and `questionnaire`), `@shadcn/helpers` (0.3.0, 16 Oct 2026; AI SDK and TanStack AI exports; `pnpm add @shadcn/helpers`), `chart` built on Recharts v3, a data-table guide (`table` + TanStack Table v9; `data-table` is not a registry item), form guides for React Hook Form, TanStack Form and Formisch, an MCP server for registries, `llms.txt`.
 
-**Watch out.** You own the code, so upstream fixes do not arrive by themselves. Two registries can overwrite each other's `button`; read diffs before accepting an overwrite.
+**Watch out.** You own the code, so upstream fixes do not arrive by themselves. Two registries can overwrite each other's `button`; read diffs before accepting an overwrite. After adding `badge`, `skeleton`, `dialog`, or `table`, apply the usage rules in `DESIGN.md`.
 
 ---
 

@@ -33,7 +33,7 @@ Status: re-verified 20 December 2026 against primary sources (library docs, repo
 | Side panel | shadcn `sheet` | |
 | Animated numbers | NumberFlow | Plain text for sci notation, RTL, non-Latin digits |
 | OTP input | shadcn `input-otp` | |
-| Empty states, skeletons, spinners, kbd, badges | shadcn | |
+| Empty states, skeletons, spinners, kbd, badges | shadcn | Skeletons match the final layout (row skeletons for lists). Badges mark exceptions only; default states stay plain text |
 | Chat / agent interface | shadcn AI Elements, `message-scroller` | Beautiful UI for extra patterns |
 | Landing page sections | Magic UI, Aceternity blocks | 21st.dev heroes; Rare UI and ShitUI components (neither ships hero or pricing sections) |
 | Animated backgrounds, shaders | Aceternity, 21st.dev shaders, Magic UI, ShitUI liquid wave, Rare UI fluid orb | Lazy-load, respect reduced motion |
@@ -65,6 +65,8 @@ cmdk limits: no built-in virtualization, fine to roughly 2,000-3,000 items. Past
 - **Sheet**: side panel for detail or settings on desktop.
 
 For a modal that must work well on both, use the responsive pattern from the shadcn drawer docs: render a Dialog on desktop and a Drawer on mobile.
+
+Never nest modals. If a flow inside a dialog needs selection or confirmation, use an inline picker, popover, or a second step in the same modal.
 
 Which drawer `shadcn add drawer` installs depends on the project's base (checked 20 Dec 2026):
 - **Base UI project** (the default): Base UI Drawer. No Vaul. API uses `swipeDirection`, `snapPoints`, `render`; add `body { position: relative; }` on iOS Safari.
@@ -164,6 +166,7 @@ Neither Rare UI nor ShitUI ships hero sections or pricing tables. For heroes use
 - Rendering a 1,000+ row list directly instead of using Virtuoso.
 - Installing with `npx rareui@latest` (the stale pre-rebrand CLI) or mixing up shitui.in and rareui.com.
 - Copying a ShitUI or Rare UI component without adding the required attribution.
+- Nested dialogs, a generic 2×2 skeleton in front of a list, a "View" button on every table row, or status badges on default states. See `DESIGN.md`.
 
 ## 9. Beyond the core stack (charts, lists, drag and drop, state, styling, extras)
 

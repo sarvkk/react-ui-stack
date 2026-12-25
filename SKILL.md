@@ -7,17 +7,17 @@ description: >-
   animated numbers, hero or background effects). Load whenever choosing UI libraries or a stack
   ("which UI library / component library / what stack"), when mentioning shadcn/ui, Base UI, Radix,
   Sonner, Vaul, cmdk, NumberFlow, Beautiful UI, Magic UI, Aceternity UI, Rare UI, ShitUI (formerly
-  RareUI) or 21st.dev, and before hand-rolling any interactive component, even if no library is
-  named.
+  RareUI) or 21st.dev, when designing or editing UI copy, layout, or interaction, and before
+  hand-rolling any interactive component, even if no library is named.
 ---
 
 # React UI Stack
 
-Choose UI libraries deliberately instead of hand-rolling components or installing whatever comes to mind. This skill gives a default stack for most projects, a precedence order for picking between libraries, and pointers for edge cases.
+Choose UI libraries deliberately instead of hand-rolling components or installing whatever comes to mind. This skill gives a default stack for most projects, a precedence order for picking between libraries, pointers for edge cases, and the UI rules in `DESIGN.md`.
 
 ## When to use
 
-Load this skill whenever a React or Next.js task involves picking a UI library, adding components, or deciding whether to install vs. hand-roll an interactive control — including one-line "which library for X" questions. It owns UI library and component stack choices and composes cleanly alongside any separate design, animation, or React performance skills you use.
+Load this skill whenever a React or Next.js task involves picking a UI library, adding components, designing or editing a screen, or deciding whether to install vs. hand-roll an interactive control — including one-line "which library for X" questions. It owns UI library and component stack choices, and it owns the UI rules in `DESIGN.md`. It composes cleanly alongside any separate animation or React performance skills you use.
 
 Facts here were re-verified on 20 December 2026 against primary sources (library docs, repositories, npm, pricing pages). This area moves fast, so re-check docs (web search) for anything version-, price- or count-sensitive before stating it as fact. Commands below use `pnpm`; swap in `npm`/`npx`, `yarn`, or `bun`/`bunx` to match the project's lockfile.
 
@@ -30,16 +30,16 @@ Before choosing libraries or writing JSX, work out which mode applies.
 **Existing project** (a `package.json`, `components/`, `globals.css` or a Tailwind config is present):
 
 1. Read the existing tokens (CSS variables, Tailwind theme, `next/font` setup) and the components already in use.
-2. Look at 2-3 representative screens and note the biggest inconsistencies.
+2. Look at 2-3 representative screens and note the biggest inconsistencies, including `DESIGN.md` violations.
 3. Keep what works. Existing tokens, brand colors, fonts and component APIs win over anything in this skill.
-4. Change only the problem areas, then check that neighbouring screens still look consistent.
+4. Change only the problem areas, then check that neighbouring screens still look consistent. Propagate a UI fix to sibling pages that share the same pattern.
 
 **New project** (nothing exists yet):
 
 1. Infer the product, audience and density (see `references/visual-taste.md`, "Design profile").
-2. Write the token sheet and layout spec *before* any JSX.
+2. Write the token sheet and layout spec *before* any JSX. Follow `DESIGN.md` for copy, restraint, layout, and interaction.
 3. Pick libraries, install, then build components.
-4. Inspect and refine.
+4. Inspect and refine. Delete anything the user can act without.
 
 Infer the mode from the repo. Do not ask the user unless the repo is genuinely ambiguous.
 
@@ -113,12 +113,13 @@ Never hand-roll a toast, modal, dropdown, select, tooltip, drawer, command menu 
 
 ## Visual direction
 
-Full guidance: `references/visual-taste.md`. The enforceable core:
+UI rules: `DESIGN.md`. Identity and planning: `references/visual-taste.md`. The enforceable core:
 
 - Write a short token sheet first: 4-6 named colors mapped to CSS variables, 1-2 typefaces with roles, one alignment rule, one detail that comes from the product's domain.
 - Ask: "Would I produce this exact choice for any other brief?" If yes, revise it or have a reason to keep it.
-- Treat common AI-generated patterns (default Inter plus indigo, white cards on a sidebar, accent-colored headline words, ALL-CAPS eyebrows above every heading) as defaults to question, not as banned. Keep them only when they serve the product's identity, hierarchy or usability.
-- Use one button pair, one card style, and consistent radii and borders across the app.
+- Follow `DESIGN.md` on every screen: cut unused copy, put the primary working view first, use badges only for exceptions, keep rows fully clickable, match skeletons to the final layout, and keep layout stable on hover, load, and selection.
+- Default Inter plus indigo, and a sidebar of white cards, still need a reason in this product. Eyebrow labels, ALL CAPS labels, separator-joined meta (`word · word`), vanity KPI tiles, colored left borders, nested modals, glows, gradients, and sparkle icons do not.
+- Use one filled primary button per view, one card style, and consistent radii and borders across the app.
 
 ## Interaction states
 
@@ -138,10 +139,13 @@ A component is not done until its states exist. Minimum set:
 - **Browser available:** inspect rendered screenshots at 1440px, 768px and 390px and fix what fails.
 - **No browser:** review the responsive code paths, and say plainly in the final message that visual verification was not performed.
 - Checklist: no unintended horizontal scroll, visible focus, sufficient contrast, all visible controls work, consistent type scale and container edges, `prefers-reduced-motion` respected, dark mode consistent where the project supports it.
+- `DESIGN.md` checklist: unused copy removed, one label per input, primary working view first, exception-only badges, full-row click targets, layout-matched skeletons, no nested modals, no layout shift on hover or load, tabs and filters persisted in the URL, dead code removed after UI deletions.
 
 ## Edge cases
 
 Read `references/decision-matrix.md` for the full task-to-library map and the edge-case rules (existing Radix projects, no Tailwind, React Aria for heavy i18n, large command lists, SSR and CSP, non-React and React Native, the two libraries named Rare, licensing and attribution, real-time charts, virtualization and drag and drop).
+
+Read `DESIGN.md` before designing, building, or editing any UI: copy, restraint, layout stability, interaction, and the review checklist.
 
 Read `references/visual-taste.md` before planning a new interface or redesigning screens: design profile, token sheet, layout spec, and the "defaults to question" table.
 
