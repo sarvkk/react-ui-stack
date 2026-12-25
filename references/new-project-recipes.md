@@ -15,10 +15,11 @@ Commands use pnpm. Swap in npm, yarn or bun if the project's lockfile says so; m
 1. Ask or infer: framework (Next.js, Vite, Remix, Astro, TanStack Start), whether Tailwind is present, and whether this is a new or existing project. If the user gave no subject at all, ask one short question; otherwise state assumptions in one line and proceed.
 2. Run the scaffolder or inspect the repo before adding libraries.
 3. Install only what the first screens need. Add more libraries when a feature calls for them.
+4. Follow `DESIGN.md` on every screen: literal copy, primary working view first, exception-only badges, full-row click targets, layout-matched skeletons, and tabs or filters persisted in the URL.
 
 ## A. SaaS app or dashboard
 
-Goal: dense, accessible app UI with minimal effects.
+Goal: dense, accessible app UI with minimal effects. Put the primary working view (the list or table) at the top. Add a KPI only when the user can act on that number.
 
 ```bash
 # 1. scaffold the framework (example: Next.js), then:
@@ -33,7 +34,7 @@ pnpm dlx shadcn@latest add button card table dialog dropdown-menu select input f
 
 # 3. dedicated libraries only when the feature exists
 pnpm add sonner                         # toasts
-pnpm add @number-flow/react             # animated KPI numbers, prices
+pnpm add @number-flow/react             # animated numbers and prices
 pnpm add @tanstack/react-table          # data tables, together with shadcn `table`
 pnpm add react-virtuoso                 # only when tables/lists pass ~1,000 rows
 ```
@@ -41,9 +42,9 @@ pnpm add react-virtuoso                 # only when tables/lists pass ~1,000 row
 Wiring notes:
 - Render `<Toaster />` once in the root layout.
 - Put the command menu in a `CommandDialog` opened by a cmd+K listener you write. cmdk does not bind the shortcut.
-- KPI cards: `<NumberFlow>` with `format`, `tabular-nums`, and `<NumberFlowGroup>` when a delta badge sits next to the number.
-- Use the responsive Dialog/Drawer pattern for forms that must work on phones.
-- Data tables: `shadcn add table` plus `@tanstack/react-table` (v9, feature-based via `tableFeatures`), following the shadcn data-table guide. `shadcn add data-table` is not a registry item.
+- When a KPI is shown, use `<NumberFlow>` with `format`, `tabular-nums`, and `<NumberFlowGroup>` when a delta sits next to the number. Skip vanity KPI rows.
+- Use the responsive Dialog/Drawer pattern for forms that must work on phones. Never nest a second modal; pick or confirm inside the same dialog.
+- Data tables: `shadcn add table` plus `@tanstack/react-table` (v9, feature-based via `tableFeatures`), following the shadcn data-table guide. `shadcn add data-table` is not a registry item. Make the full row clickable, persist filters in the URL, and load with row skeletons that match the table.
 - Tables over ~1,000 rows: render rows with Virtuoso (`TableVirtuoso` from `react-virtuoso`) instead of pagination hacks. Keep row ids stable and memoize row components so live updates do not re-render every row. For ordinary page-sized tables keep shadcn pagination.
 - Charts: `pnpm dlx shadcn@latest add chart` (Recharts v3) with `accessibilityLayer`; give `ChartContainer` a height. Use Liveline (`pnpm add liveline`) only for a view where points stream in live and the chart scrolls with time; if Recharts is already installed, keep it for the other charts.
 - Drag and drop: dnd kit (`pnpm add @dnd-kit/core @dnd-kit/sortable`). Shared client state: zustand (`pnpm add zustand`). Dark mode without flash: `pnpm add next-themes`, wrap the app in `ThemeProvider`, add `suppressHydrationWarning` on `<html>`.
@@ -51,7 +52,7 @@ Wiring notes:
 
 ## B. Marketing or portfolio site
 
-Goal: distinctive first impression, fast load.
+Goal: distinctive first impression, fast load. Use literal headings and exact button labels. Skip slogans, eyebrows, sparkle icons, and decorative gradients.
 
 ```bash
 pnpm dlx shadcn@latest init
@@ -81,7 +82,7 @@ Rules:
 
 ## C. AI chat or agent app
 
-Goal: streaming chat with agent status and approvals.
+Goal: streaming chat with agent status and approvals. Keep approval and confirmation inside the current surface; do not open a second modal on top of the first.
 
 ```bash
 pnpm dlx shadcn@latest init
@@ -114,6 +115,7 @@ Wiring notes:
 3. If the project has no shadcn, adding it with `shadcn init` is usually safe in a Tailwind project; check the Tailwind version and `components.json` aliases first. Pass `-b radix` if the project already uses Radix primitives.
 4. Replace hand-rolled components one at a time, only when asked or when the user wants a cleanup. Do not rewrite unrelated code.
 5. Keep existing picks: Vaul in a Radix project or existing Vaul code, another toast library, an installed chart library (e.g. Recharts) or virtualizer (e.g. `react-window`) unless the user asks to switch. Flag a better fit, do not churn the dependency.
+6. Apply `DESIGN.md` to the screens you touch, then reuse the same pattern on sibling pages.
 
 To migrate a Radix-based shadcn project to Base UI, use shadcn's migration skill (`pnpm dlx skills add shadcn/ui`, then ask the agent to "migrate <component> to base-ui") one component at a time. It is optional; shadcn says no migration is required.
 
@@ -127,3 +129,4 @@ To migrate a Radix-based shadcn project to Base UI, use shadcn's migration skill
 - If ShitUI or Rare UI components are shipped, confirm the required attribution is present (shitui.in link in README/docs/credits; visible rareui.com link in the product).
 - If a list renders 1,000+ rows, confirm it is virtualized; if a chart streams live data, confirm it uses Liveline while static charts use Recharts.
 - If next-themes is used, confirm `<html>` has `suppressHydrationWarning` and the theme does not flash on load.
+- Check the screen against `DESIGN.md`: unused copy gone, primary view first, exception-only badges, full-row clicks, layout-matched skeletons, no nested modals, no layout shift, filters in the URL.

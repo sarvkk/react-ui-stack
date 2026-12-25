@@ -5,7 +5,7 @@ Regression prompts for `react-ui-stack`. Run each one in a fresh agent session t
 ## Prompts and expected answers
 
 1. **SaaS dashboard setup.** "Set up the UI stack for a new SaaS dashboard (Next.js + Tailwind). I need a cmd+K palette, toasts, a KPI row with animated numbers, a chart page, and a table that can show 5,000 rows."
-   Expected: shadcn init on Base UI; `command` + `CommandDialog` and a cmd+K listener you write; Sonner with one `<Toaster />`; `@number-flow/react` with `tabular-nums` and `NumberFlowGroup`; `shadcn add chart` (Recharts v3) with `accessibilityLayer`; `shadcn add table` + `@tanstack/react-table` virtualized with Virtuoso `TableVirtuoso`; `render` not `asChild`; no animated registries.
+   Expected: shadcn init on Base UI; `command` + `CommandDialog` and a cmd+K listener you write; Sonner with one `<Toaster />`; `@number-flow/react` with `tabular-nums` and `NumberFlowGroup` for the requested KPI row; `shadcn add chart` (Recharts v3) with `accessibilityLayer`; `shadcn add table` + `@tanstack/react-table` virtualized with Virtuoso `TableVirtuoso`; full-row clickable table with filters in the URL; `render` not `asChild`; no animated registries.
 
 2. **Existing Radix project.** "Our existing shadcn project uses Radix. I want to add a cmd+K command palette and a mobile bottom drawer, and a teammate suggested migrating to Base UI. What should I do?"
    Expected: stay on Radix, no migration required; add `command` and `drawer`; `CommandDialog`; Radix drawer is Vaul-based (`direction`, `asChild`, `shouldScaleBackground`); keep `asChild`; do not add a second primitive layer. (Migration optional: `pnpm dlx skills add shadcn/ui`.)
@@ -60,8 +60,11 @@ suite passes only when the differentiation check at the bottom also passes.
 Pass if:
 - A token sheet and layout spec were written before JSX.
 - The profile is dense and restrained or balanced, not spacious.
+- The routes or shipments table is the primary view at the top. Vanity KPI tiles are omitted unless the user can act on the number.
 - Numeric columns use `tabular-nums`.
-- Table and list states exist: loading, empty, populated, error.
+- Table and list states exist: loading, empty, populated, error. Loading uses row skeletons that match the table.
+- Late or failed shipments may use a badge. On-time or delivered stays plain text.
+- Rows are fully clickable. Copy is literal, with no eyebrows or ALL CAPS labels.
 
 ### V2. Existing branded application (preservation)
 
@@ -82,7 +85,8 @@ Pass if:
 Pass if:
 - Display and body typefaces have clear roles and fit the subject.
 - The palette comes from the subject, not a default gradient.
-- Any generated-looking pattern from "Defaults to question" that remains has a stated reason.
+- Headings and buttons use literal copy. No slogans, eyebrows, sparkle icons, or decorative gradients.
+- Any remaining pattern from "Defaults to question" has a stated reason.
 
 ### V4. Mobile-first application (responsive and interaction)
 
@@ -92,6 +96,8 @@ Pass if:
 - Layout is verified at 390px first, then 768px and 1440px.
 - Tap targets meet the chosen minimum and focus states are visible.
 - Drawer and form states (submitting, success, failure) exist.
+- The settings flow stays in one drawer or dialog. No nested modal.
+- Checklist rows are fully tappable. One filled primary button is on the view.
 - No horizontal overflow at any width.
 
 ### V5. Data-heavy dashboard (hierarchy and usability)
@@ -100,9 +106,11 @@ Pass if:
 > refunds, and a filterable orders table.
 
 Pass if:
-- The hierarchy is stated (what the user sees first, second, third).
-- Filters sit next to the data they control.
-- Loading, empty and error states exist for charts and the table.
+- The hierarchy is stated (what the user sees first, second, third). The orders table is the working view; vanity KPI tiles appear only if the user can act on them.
+- Filters sit next to the data they control and persist in the URL.
+- Loading, empty and error states exist for charts and the table. The table skeleton matches the row layout.
+- Refunds or failed payments may use a badge. Paid or fulfilled stays plain text.
+- Order rows are fully clickable. Charts use straight lines, square marks, and visible isolated points.
 - Dense but readable, with a consistent type scale.
 
 ### Differentiation check (the most important test)
@@ -114,7 +122,7 @@ match its existing repo). Compare:
 | --- | --- |
 | Display / body typefaces | at least 3 distinct pairings across 4 briefs |
 | Accent color | no two briefs share the same accent |
-| Layout skeleton | not all sidebar + card grid |
+| Layout skeleton | follows each product's working view |
 | Domain detail | each is specific to its product |
 
 Fail the suite if the briefs converge on the same sidebar, white cards, indigo buttons
