@@ -139,25 +139,15 @@ function ApprovalMessage({
   );
 }
 
-function ReviewPanel() {
+function ReviewPanel({ showHeading = true }: { showHeading?: boolean }) {
   return (
     <>
-      <h2>Northstar Cloud</h2>
-      <p className="chat-due">Due Dec 27</p>
-      <dl className="chat-changes">
-        <div>
-          <dt>Annual increase</dt>
-          <dd className="is-alert">+14%</dd>
-        </div>
-        <div>
-          <dt>Contract length</dt>
-          <dd className="is-alert">12 to 24 months</dd>
-        </div>
-        <div>
-          <dt>Service credits</dt>
-          <dd className="is-alert">Removed</dd>
-        </div>
-      </dl>
+      {showHeading && (
+        <>
+          <h2>Northstar Cloud</h2>
+          <p className="chat-due">Due Dec 27</p>
+        </>
+      )}
       <h3>Source files</h3>
       <ul className="chat-files">
         {sourceFiles.map((file) => (
@@ -172,7 +162,6 @@ function ReviewPanel() {
           </li>
         ))}
       </ul>
-      <p className="chat-deadline">Send a counter before Friday, Dec 25 to keep the current terms.</p>
     </>
   );
 }
@@ -279,7 +268,7 @@ export default function Assistant() {
             <ChevronDown size={16} aria-hidden="true" />
           </summary>
           <div className="chat-review-mobile-body">
-            <ReviewPanel />
+            <ReviewPanel showHeading={false} />
           </div>
         </details>
         <div className="chat-thread-area">

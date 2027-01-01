@@ -174,7 +174,6 @@ export default function Dashboard() {
 
   const visibleShipments = filteredShipments.slice(0, visibleCount);
   const selectedShipment = shipments.find((shipment) => shipment.id === selectedId) ?? null;
-  const periodTotal = chartData[period].reduce((sum, point) => sum + (point.parcels ?? 0), 0);
 
   function updateStatus(next: StatusFilter) {
     setStatus(next);
@@ -243,6 +242,7 @@ export default function Dashboard() {
               {Array.from({ length: PAGE_SIZE }, (_, index) => (
                 <div className="ops-skeleton-row" key={index} />
               ))}
+              <div className="ops-skeleton-more" />
             </div>
           ) : filteredShipments.length === 0 ? (
             <div className="ops-empty">
@@ -325,14 +325,7 @@ export default function Dashboard() {
 
           <section className="ops-chart-block" aria-labelledby="volume-title">
             <div className="ops-chart-head">
-              <div>
-                <h2 id="volume-title">Parcels scanned</h2>
-                <p className="ops-chart-total">
-                  <NumberFlowGroup>
-                    <NumberFlow value={periodTotal} />
-                  </NumberFlowGroup>
-                </p>
-              </div>
+              <h2 id="volume-title">Parcels scanned</h2>
               <div className="ops-period" role="group" aria-label="Chart period">
                 {(["Day", "Week", "Month"] as const).map((option) => (
                   <button

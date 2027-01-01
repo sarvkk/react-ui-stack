@@ -26,14 +26,15 @@ git clone https://github.com/sarvkk/react-ui-stack.git ~/.agents/skills/react-ui
   - **Charts, tables & scale**: shadcn `chart` (Recharts v3), Liveline (live streaming charts), TanStack Table v9, Virtuoso (`react-virtuoso` / `TableVirtuoso`), dnd kit, zustand, `next-themes`, `motion/react`
   - **Marketing & visual registries**: Magic UI, Aceternity UI, Rare UI (`rareui.com`), ShitUI (`shitui.in`), and 21st.dev — with explicit licensing, attribution, and reduced-motion guardrails
 - **High-signal gotchas**: `render` vs `asChild`, Base UI vs Radix drawer APIs, `shadcn add data-table` (guide, not registry item), `message-scroller` vs hand-rolled chat scroll hooks, and disambiguating Rare UI (`rareui.com`) vs ShitUI (`shitui.in`).
-- **Enforceable UI rules** in [`references/design-rules.md`](references/design-rules.md): literal copy, primary working view first, exception-only badges, full-row click targets, layout-matched skeletons, no nested modals, zero layout shift, chart craft, and post-deletion cleanup.
+- **Enforceable UI rules** in [`DESIGN.md`](DESIGN.md) and [`references/design-rules.md`](references/design-rules.md): literal copy, primary working view first, exception-only badges, full-row click targets, layout-matched skeletons, no nested modals, zero layout shift, chart craft, and post-deletion cleanup.
 
 ## Repository layout
 
 ```text
 SKILL.md                          # Core rules, default stack, precedence order, and gotchas
+DESIGN.md                         # UI and design rules for copy, layout, interaction, and craft
 references/
-├── design-rules.md               # Enforceable UI rules for copy, restraint, layout, interaction, and craft
+├── design-rules.md               # Same enforceable UI rules, kept with the other skill references
 ├── decision-matrix.md            # Full task-to-library map, edge cases, and red flags
 ├── library-profiles.md           # Install commands, versions, pricing, licences, and caveats
 ├── new-project-recipes.md        # Step-by-step recipes (SaaS, marketing, AI chat, existing repos)
