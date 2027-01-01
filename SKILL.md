@@ -13,11 +13,11 @@ description: >-
 
 # React UI Stack
 
-Choose UI libraries deliberately instead of hand-rolling components or installing whatever comes to mind. This skill gives a default stack for most projects, a precedence order for picking between libraries, pointers for edge cases, and the UI rules in `DESIGN.md`.
+Choose UI libraries deliberately instead of hand-rolling components or installing whatever comes to mind. This skill gives a default stack for most projects, a precedence order for picking between libraries, pointers for edge cases, and the enforceable UI rules in `references/design-rules.md`.
 
 ## When to use
 
-Load this skill whenever a React or Next.js task involves picking a UI library, adding components, designing or editing a screen, or deciding whether to install vs. hand-roll an interactive control — including one-line "which library for X" questions. It owns UI library and component stack choices, and it owns the UI rules in `DESIGN.md`. It composes cleanly alongside any separate animation or React performance skills you use.
+Load this skill whenever a React or Next.js task involves picking a UI library, adding components, designing or editing a screen, or deciding whether to install vs. hand-roll an interactive control — including one-line "which library for X" questions. It owns UI library and component stack choices plus the UI rules in `references/design-rules.md`, and composes cleanly alongside any separate animation or React performance skills you use.
 
 Facts here were re-verified on 20 December 2026 against primary sources (library docs, repositories, npm, pricing pages). This area moves fast, so re-check docs (web search) for anything version-, price- or count-sensitive before stating it as fact. Commands below use `pnpm`; swap in `npm`/`npx`, `yarn`, or `bun`/`bunx` to match the project's lockfile.
 
@@ -30,16 +30,16 @@ Before choosing libraries or writing JSX, work out which mode applies.
 **Existing project** (a `package.json`, `components/`, `globals.css` or a Tailwind config is present):
 
 1. Read the existing tokens (CSS variables, Tailwind theme, `next/font` setup) and the components already in use.
-2. Look at 2-3 representative screens and note the biggest inconsistencies, including `DESIGN.md` violations.
+2. Look at 2-3 representative screens and note the biggest inconsistencies (including `references/design-rules.md` violations on screens in scope).
 3. Keep what works. Existing tokens, brand colors, fonts and component APIs win over anything in this skill.
-4. Change only the problem areas, then check that neighbouring screens still look consistent. Propagate a UI fix to sibling pages that share the same pattern.
+4. Change only the problem areas, check that neighbouring screens still look consistent, and propagate UI fixes to sibling pages within the task's scope without churning untouched screens.
 
 **New project** (nothing exists yet):
 
-1. Infer the product, audience and density (see `references/visual-taste.md`, "Design profile").
-2. Write the token sheet and layout spec *before* any JSX. Follow `DESIGN.md` for copy, restraint, layout, and interaction.
+1. Infer the product, audience and density (see `references/visual-taste.md`, "Design profile"). Follow established app conventions; on large redesigns, explore ~3 structurally different options before writing code.
+2. Write the token sheet and layout spec *before* any JSX, applying `references/design-rules.md`.
 3. Pick libraries, install, then build components.
-4. Inspect and refine. Delete anything the user can act without.
+4. Inspect, cut anything non-essential, and remove dead code left behind by deletions.
 
 Infer the mode from the repo. Do not ask the user unless the repo is genuinely ambiguous.
 
@@ -106,20 +106,20 @@ Never hand-roll a toast, modal, dropdown, select, tooltip, drawer, command menu 
 - **NumberFlow** needs `font-variant-numeric: tabular-nums` and does not support scientific notation, non-Latin digits or RTL locales. Fall back to plain text there. Wrap related numbers in `<NumberFlowGroup>`.
 - **Sonner**: render `<Toaster />` once at the root. Do not run Sonner and shadcn's `toast` side by side.
 - **Chat scrolling is a solved problem.** Use shadcn `message-scroller` (`MessageScrollerProvider autoScroll`, `MessageScrollerItem messageId scrollAnchor`, `MessageScrollerButton`, `defaultScrollPosition="last-anchor"`, hooks `useMessageScroller`, `useMessageScrollerScrollable`, `useMessageScrollerVisibility`) instead of hand-rolled `scrollTop` math, `ResizeObserver` or sticky-bottom hooks. For enormous transcripts, virtualize with `@tanstack/react-virtual` inside `MessageScrollerViewport` as its docs show.
-- **Long lists need Virtuoso.** Rendering 1,000+ rows directly freezes the main thread; virtualize with `react-virtuoso` (`TableVirtuoso` for tables) and keep row ids stable. For charts where points stream in live and the chart scrolls with time use Liveline; static or dashboard charts use shadcn `chart` (Recharts v3).
+- **Long lists need Virtuoso.** Cap summary/preview lists with "Show more", but virtualize full data tables and feeds past 1,000 rows with `react-virtuoso` (`TableVirtuoso` for tables) and stable row ids. For charts where points stream in live and the chart scrolls with time use Liveline; static or dashboard charts use shadcn `chart` (Recharts v3) with straight lines (`type="linear"`), square marks, and visible isolated data points.
 - **Registry code is copied source**, not a tested package. Check keyboard access, `prefers-reduced-motion`, and mobile performance before shipping (shaders and WebGL especially).
 - **Animation package naming.** Magic UI, Aceternity, Rare UI and ShitUI all use Motion (`motion/react`); older snippets and docs sometimes import `framer-motion`. Keep one animation package in the project and fix the import rather than installing both.
 - **Two libraries named Rare.** `ShitUI` (shitui.in) is the November 2026 rebrand of the old `RareUI` (rareui.in). `Rare UI` (rareui.com) is an unrelated registry. Both are free to use under MIT + Commons Clause + Attribution; the old `npx rareui@latest` CLI is stale. Install: `pnpm dlx shadcn@latest add swamimalode07/rare-ui/<name>` (Rare UI) or `pnpm dlx shadcn@latest add @shitui/<name>` / `https://shitui.in/r/<name>.json` (ShitUI). Credit ShitUI with a shitui.in link in README/docs/credits, and Rare UI with a visible rareui.com link in the shipped product. Neither ships hero or pricing sections. Confirm which one the user means.
 
-## Visual direction
+## Visual direction and UI rules
 
-UI rules: `DESIGN.md`. Identity and planning: `references/visual-taste.md`. The enforceable core:
+Enforceable rules: `references/design-rules.md`. Product identity and planning: `references/visual-taste.md`. The enforceable core:
 
-- Write a short token sheet first: 4-6 named colors mapped to CSS variables, 1-2 typefaces with roles, one alignment rule, one detail that comes from the product's domain.
-- Ask: "Would I produce this exact choice for any other brief?" If yes, revise it or have a reason to keep it.
-- Follow `DESIGN.md` on every screen: cut unused copy, put the primary working view first, use badges only for exceptions, keep rows fully clickable, match skeletons to the final layout, and keep layout stable on hover, load, and selection.
-- Default Inter plus indigo, and a sidebar of white cards, still need a reason in this product. Eyebrow labels, ALL CAPS labels, separator-joined meta (`word · word`), vanity KPI tiles, colored left borders, nested modals, glows, gradients, and sparkle icons do not.
-- Use one filled primary button per view, one card style, and consistent radii and borders across the app.
+- **Plan before JSX:** write a short token sheet (4-6 named colors as CSS variables, 1-2 typefaces with roles, one alignment rule, one domain detail), follow established app conventions, and explore ~3 structurally different options on large redesigns. Ask "Would I produce this exact choice for any other brief?"
+- **Copy:** plain, literal, sentence-case copy and exact action labels on buttons; delete subtitles and helper text the user can act without; one label per input (sublabels for errors only, secondary help in tooltips); show each fact once per page. Ban slogans, `"X, not Y"` phrasing, eyebrow labels, zero-padded numbers (`01`, `02`), ALL CAPS labels, and separator-joined strings (`word · word`, `a | b`).
+- **Restraint:** put the primary working view at the top; strip greetings, vanity KPI tiles, unnecessary counts/timestamps, and share bars unless actionable; minimize borders and never nest them; no colored left borders as row accents; badges for exceptions only (default states stay plain text); never use sparkle icons (`IconSparkles`). In product/app UI, no glows, gradients, pulsing dots, or decorative icons (deliberate marketing/landing effects follow `references/decision-matrix.md` §6).
+- **Layout, interaction, and craft:** one filled primary button per view, one card style, consistent radii; full-row clickable lists and tables with a visible pre-hover affordance; never nest modals; one layout-matched skeleton; persist tabs and filters in the URL; zero layout shift (never change `font-weight` on hover or selection); monospace for machine text only; charts use straight lines, square marks, and visible isolated data points.
+- **Defaults still needing a product reason:** Inter + indigo, a sidebar of white cards, near-black backgrounds by reflex.
 
 ## Interaction states
 
@@ -138,16 +138,16 @@ A component is not done until its states exist. Minimum set:
 
 - **Browser available:** inspect rendered screenshots at 1440px, 768px and 390px and fix what fails.
 - **No browser:** review the responsive code paths, and say plainly in the final message that visual verification was not performed.
-- Checklist: no unintended horizontal scroll, visible focus, sufficient contrast, all visible controls work, consistent type scale and container edges, `prefers-reduced-motion` respected, dark mode consistent where the project supports it.
-- `DESIGN.md` checklist: unused copy removed, one label per input, primary working view first, exception-only badges, full-row click targets, layout-matched skeletons, no nested modals, no layout shift on hover or load, tabs and filters persisted in the URL, dead code removed after UI deletions.
+- Checklist: primary content above the fold on a 14-inch laptop, no unintended horizontal scroll, zero layout shift on load/hover/selection, visible focus, sufficient contrast, all visible controls work, consistent type scale and container edges, `prefers-reduced-motion` respected, dark mode consistent where supported.
+- Self-critique (`references/design-rules.md`): cut non-essential copy and chrome, confirm one label per input, exception-only badges, full-row click targets, layout-matched skeletons, no nested modals, URL-persisted tabs/filters, and remove obsolete state, handlers, and dead code after UI deletions.
 
 ## Edge cases
 
+Read `references/design-rules.md` before designing, building, or editing any UI: the complete enforceable rules for copy, minimal UI, layout stability, interaction, craft, and the review checklist.
+
 Read `references/decision-matrix.md` for the full task-to-library map and the edge-case rules (existing Radix projects, no Tailwind, React Aria for heavy i18n, large command lists, SSR and CSP, non-React and React Native, the two libraries named Rare, licensing and attribution, real-time charts, virtualization and drag and drop).
 
-Read `DESIGN.md` before designing, building, or editing any UI: copy, restraint, layout stability, interaction, and the review checklist.
-
-Read `references/visual-taste.md` before planning a new interface or redesigning screens: design profile, token sheet, layout spec, and the "defaults to question" table.
+Read `references/visual-taste.md` before planning a new interface or redesigning screens: design profile, token sheet, layout spec, typography/color/motion planning, state matrix, and verification.
 
 Read `references/library-profiles.md` when you need a library's install command, strengths, limits or licence caveats before recommending it (pricing, component counts and npm versions dated 20 December 2026).
 
