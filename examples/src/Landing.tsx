@@ -165,11 +165,6 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className="clay-footer">
-        <span>Clayhouse</span>
-        <span>Oakland</span>
-      </footer>
-
       <dialog
         ref={dialogRef}
         className="clay-dialog"

@@ -1,5 +1,7 @@
 # UI & Design Rules
 
+The same rules are in [`../DESIGN.md`](../DESIGN.md).
+
 Follow these rules whenever designing, building, or editing UI. They exist to eliminate generic AI-generated clutter and keep interfaces fast, calm, and legible.
 
 Existing repo tokens (`globals.css`, brand colors, custom fonts, existing component APIs) still govern visual identity in an existing project, while these rules govern copy, restraint, layout stability, interaction, and craft on every screen you build or edit.
